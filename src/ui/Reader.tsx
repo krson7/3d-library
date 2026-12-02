@@ -28,6 +28,19 @@ export function Reader({ layout }: { layout: Layout }) {
   const index = works.findIndex((w) => w.id === selectedId)
   // 다 덮은 뒤에도 3D 책이 다시 나타날 때까지 잠깐 남아 있어야 해서, 보여 줄 책을 따로 기억해 둔다
   const [shown, setShown] = useState(-1)
+  // 표지 그림과 첫 펼침면의 사진을 한가할 때 미리 준비해 둔다(책을 꺼내는 순간에 만들면 움직임이 끊긴다)
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      works.forEach((work, i) => {
+        makeCoverImage(work, i, null)
+        for (const page of pagesOf(work).slice(0, 4)) {
+          const sources = page.kind === 'photos' ? page.shots.map((shot) => shot.src) : page.kind === 'brand' ? [page.logo, page.face.src, page.product.src] : []
+          for (const src of sources) new Image().src = src
+        }
+      })
+    }, 1500)
+    return () => window.clearTimeout(timer)
+  }, [])
   if (index >= 0 && shown !== index) setShown(index)
   if (shown < 0) return null
   return <Book key={works[shown].id} work={works[shown]} index={shown} layout={layout} onGone={() => setShown(-1)} />

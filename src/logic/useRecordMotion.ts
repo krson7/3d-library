@@ -90,8 +90,8 @@ export function useRecordMotion(
     gsap.killTweensOf([group.position, group.rotation, travel.current])
     const vary = () => {
       // 매번 조금씩 다르게: 기우는 방향과 정도, 처지는 정도
-      travel.current.roll = (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.6)
-      travel.current.sag = 0.6 + Math.random() * 0.8
+      travel.current.roll = (Math.random() < 0.5 ? -1 : 1) * (0.8 + Math.random() * 0.4)
+      travel.current.sag = 0.8 + Math.random() * 0.4
     }
 
     if (selected && statusChanged) {

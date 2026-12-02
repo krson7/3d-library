@@ -445,11 +445,11 @@ export const MOTION = {
    */
   pullDistance: 0.92,
   pullDuration: 0.5,
-  pullTilt: 0.13,
+  pullTilt: 0.03,
   pullEase: 'power2.inOut',
   travelDuration: 0.9,
   travelEase: 'power3.inOut',
-  holdTilt: 0.09,
+  holdTilt: 0.02,
   blend: 0.16,
   /** 넣기: 책장 앞으로 돌아가며 방향을 맞춘 뒤(returnDuration), 살짝 기운 채 밀려 들어가 바로 선다(slideInDuration) */
   returnDuration: 0.85,
@@ -460,9 +460,9 @@ export const MOTION = {
    * 꺼내고 넣는 데 걸리는 전체 시간(초). 책은 하나의 곡선을 따라 움직이고(logic/useRecordMotion), 위의 값들 중
    * pullDistance, pullTilt, holdTilt 가 그 곡선의 모양과 기울기를 정한다. sag 는 손에 들려 오는 동안 살짝 처지는 깊이다
    */
-  takeDuration: 1.35,
-  putDuration: 1.4,
-  sag: 0.16,
+  takeDuration: 1.9,
+  putDuration: 1.9,
+  sag: 0.04,
   /** 마우스를 올린 책의 옆 책이 따라 나오기까지의 늦음(초) */
   followDelay: 0.07,
   /** 화면 크기가 바뀌어 자리를 옮길 때 */
@@ -512,12 +512,12 @@ export const READER = {
   /** 카메라와 수납장 사이에 남겨 두는 최소 거리 */
   minGapFromShelf: 0.6,
   /** 책이 도착한 뒤 표지가 펼쳐지는 시간, 책장 한 장이 넘어가는 시간, 닫히는 시간(ms) */
-  openMs: 850,
-  turnMs: 700,
-  closeMs: 650,
+  openMs: 1200,
+  turnMs: 1000,
+  closeMs: 1000,
   /** 3D 책과 펼친 책 화면이 서로 바뀔 때 겹쳐 보이는 시간(ms) */
   swapMs: 160,
   /** 펼쳐 둔 책이 마우스를 따라 기우는 최대 각도(도). 0이면 기울지 않는다 */
-  tilt: 5,
+  tilt: 0,
 } as const
 

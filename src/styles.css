@@ -1004,3 +1004,13 @@ canvas {
 .mag__face img {
   object-position: 50% 18%;
 }
+
+/* 움직임을 가볍게: 책을 펼친 동안 뒤의 장면을 누르는 막은 단색으로(번지는 그러데이션보다 그리기 쉽다) */
+.scrim {
+  background: rgba(16, 13, 11, 0.6);
+  transition: opacity 0.9s ease;
+  will-change: opacity;
+}
+.page {
+  box-shadow: 0 0.6em 1.6em rgba(0, 0, 0, 0.28);
+}
