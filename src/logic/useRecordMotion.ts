@@ -38,7 +38,7 @@ export function useRecordMotion(
   const prevStatus = useRef<RecordStatus>('idle')
   const tween = useRef<gsap.core.Tween | gsap.core.Timeline | null>(null)
   // 꺼내는 길 위의 위치(0 = 책장 안, 1 = 읽는 자리)와 이번 움직임의 버릇(기우는 정도·방향)
-  const travel = useRef({ t: 0, roll: 1, sag: 1 })
+  const travel = useRef({ t: 0, roll: 1, sag: 1, tilt: 1 })
 
   const [hx, hy, hz] = home
 
@@ -67,11 +67,11 @@ export function useRecordMotion(
       const at = (i: number) => u * u * u * p0[i] + 3 * u * u * t * p1[i] + 3 * u * t * t * p2[i] + t * t * t * p3[i]
       group.position.set(at(0), at(1), at(2))
       // 윗부분이 먼저 앞으로 기울었다가, 빠져나오며 다시 선다
-      const tip = Math.sin(Math.PI * clamp01(t / 0.3)) * MOTION.pullTilt
+      const tip = Math.sin(Math.PI * clamp01(t / 0.3)) * MOTION.pullTilt * state.tilt
       // 책장을 다 빠져나온 뒤에야 돌아서기 시작하고, 도착하기 조금 전에 다 돈다
       const turn = smooth(0.26, 0.9, t)
       // 손에 든 동안 옆으로 살짝 기울었다가 도착하며 바로 선다
-      const roll = Math.sin(Math.PI * smooth(0.22, 1, t)) * MOTION.holdTilt * state.roll
+      const roll = Math.sin(Math.PI * smooth(0.22, 1, t)) * MOTION.holdTilt * state.roll * state.tilt
       group.rotation.set(tip, RECORD.shelfAngle * (1 - turn), roll)
     }
 
@@ -96,6 +96,7 @@ export function useRecordMotion(
 
     if (selected && statusChanged) {
       vary()
+      travel.current.tilt = 1
       // 지금 자리(마우스를 올려 조금 나와 있던 자리)에서 곡선의 출발점으로 부드럽게 이어 간다
       const from = { x: group.position.x, y: group.position.y, z: group.position.z }
       travel.current.t = 0
@@ -114,7 +115,9 @@ export function useRecordMotion(
         },
       })
     } else if (wasSelected && statusChanged) {
-      vary()
+      // 넣을 때는 기울거나 처지지 않고, 곧게 돌아서 천천히 밀려 들어간다(가장 가벼운 움직임)
+      travel.current.tilt = 0
+      travel.current.sag = 0
       // 펼쳐 읽는 화면의 표지가 다 사라질 때까지 잠깐 제자리에 있다가, 같은 길을 되짚어 돌아간다
       travel.current.t = 1
       tween.current = gsap.to(travel.current, {

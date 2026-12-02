@@ -461,7 +461,7 @@ export const MOTION = {
    * pullDistance, pullTilt, holdTilt 가 그 곡선의 모양과 기울기를 정한다. sag 는 손에 들려 오는 동안 살짝 처지는 깊이다
    */
   takeDuration: 1.9,
-  putDuration: 1.9,
+  putDuration: 2.6,
   sag: 0.04,
   /** 마우스를 올린 책의 옆 책이 따라 나오기까지의 늦음(초) */
   followDelay: 0.07,

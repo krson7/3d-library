@@ -126,7 +126,6 @@ canvas {
   letter-spacing: 0.06em;
   cursor: pointer;
   pointer-events: auto;
-  backdrop-filter: blur(6px);
   transition: background 0.2s ease;
 }
 
@@ -151,7 +150,6 @@ canvas {
   padding: 9px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(8px);
   transform: translateX(-50%);
   white-space: nowrap;
   font-size: 14px;
@@ -218,7 +216,7 @@ canvas {
   height: var(--page-h);
   transform: translate(-50%, -50%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 0.35s ease-out;
-  perspective: calc(var(--page-h) * 4.6);
+  perspective: calc(var(--page-h) * 11);
   pointer-events: auto;
   touch-action: pan-y;
   cursor: grab;
@@ -1013,4 +1011,84 @@ canvas {
 }
 .page {
   box-shadow: 0 0.6em 1.6em rgba(0, 0, 0, 0.28);
+}
+
+/* ------------------------------------------------------------------ 책 느낌
+   지면마다 가장자리에 종이가 몇 장 쌓인 단면이 보이고, 그 바깥으로 표지 판이 조금 나와 보인다(얇은 책).
+   이 테두리는 지면 자체에 붙어 있다. 그래서 넘어가는 장에도 똑같이 달려 있고, 펼치거나 넘기는 도중에 생겼다 사라지지 않는다.
+   가운데 접힌 쪽으로는 나오지 않게 잘라 낸다(clip-path) */
+.page--left,
+.page--right,
+.page--single {
+  border-radius: 0;
+}
+.page--left {
+  box-shadow:
+    -1.5px 1px 0 #ebe7df,
+    -3px 2px 0 #cfcac0,
+    -4.5px 3px 0 #ebe7df,
+    -6px 4px 0 #c9c4ba,
+    0 0 0 9px var(--board),
+    0 0 0 10px rgba(0, 0, 0, 0.25),
+    0 18px 40px 9px rgba(0, 0, 0, 0.36);
+  clip-path: inset(-80px 0 -80px -80px);
+}
+.page--right,
+.page--single {
+  box-shadow:
+    1.5px 1px 0 #ebe7df,
+    3px 2px 0 #cfcac0,
+    4.5px 3px 0 #ebe7df,
+    6px 4px 0 #c9c4ba,
+    0 0 0 9px var(--board),
+    0 0 0 10px rgba(0, 0, 0, 0.25),
+    0 18px 40px 9px rgba(0, 0, 0, 0.36);
+}
+.page--right {
+  clip-path: inset(-80px -80px -80px 0);
+}
+/* 표지: 지면보다 사방으로 조금 큰 판(펼쳤을 때 지면 밖으로 나와 보이는 그 판이다) */
+.page--cover {
+  inset: -9px -9px -9px 0;
+  border-radius: 0 7px 7px 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+}
+.reader--single .page--cover {
+  inset: -9px;
+  border-radius: 7px;
+}
+/* 책 한가운데의 접힌 자리: 양쪽 지면이 안으로 말려 들어가 어두워진다 */
+.reader__half--left .page::before,
+.reader__half--right .page::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 7%;
+  pointer-events: none;
+}
+.reader__half--left .page::before {
+  right: 0;
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.08) 35%, rgba(0, 0, 0, 0));
+}
+.reader__half--right .page::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.08) 35%, rgba(0, 0, 0, 0));
+}
+.reader--single .reader__half--right .page::before {
+  display: none;
+}
+
+/* K-POP 잡지의 이름 아래 한 줄(갈래 · 데뷔 연도 · 소속사): 딱딱한 대문자 고딕 대신 기울인 세리프로 써서 손으로 적은 부제처럼 보이게 한다 */
+.reader[data-book='book-1'] .mag__deck {
+  font-family: 'Playfair Display', 'Nanum Myeongjo', serif;
+  margin: 0.55em 0 0.8em !important;
+  padding-bottom: 0.6em;
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  word-spacing: 0.12em;
 }

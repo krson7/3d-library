@@ -310,6 +310,7 @@ function Book({ work, index, layout, onGone }: { work: Work; index: number; layo
     '--page-h': `${pageHeight}px`,
     '--swap': `${READER.swapMs}ms`,
     '--accent': work.color,
+    '--board': work.style?.paper ?? work.color,
     '--book-accent': work.accent,
   } as CSSProperties
   const settled = stage === 'reading' && !motion
@@ -325,6 +326,7 @@ function Book({ work, index, layout, onGone }: { work: Work; index: number; layo
     <div
       className={`reader${spread ? '' : ' reader--single'}${stage === 'leaving' ? ' reader--leaving' : ''}`}
       style={style}
+      data-book={work.id}
       role="dialog"
       aria-label={`${work.title} 읽기`}
     >
