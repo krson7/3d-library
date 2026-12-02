@@ -1,0 +1,6 @@
+tools/
+downloads/
+logs/
+renders/
+scenes/
+__pycache__/

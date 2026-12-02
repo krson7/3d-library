@@ -1,0 +1,1006 @@
+@font-face {
+  font-family: 'Playfair Display';
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay-Italic.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+
+/* 책 제목을 금박으로 찍을 때 쓰는 명조(SIL OFL) */
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/NanumMyeongjo-ExtraBold.ttf') format('truetype');
+}
+
+:root {
+  --bg: #d8d0c2;
+  --text: #f1e9df;
+  --text-dim: #a3978a;
+  --line: rgba(241, 233, 223, 0.18);
+  --on-scene: #2b241d;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.stage--dragging {
+  cursor: grabbing !important;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3D 화면 위에 얹히는 층. 내용이 있는 곳만 마우스를 받는다. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(16, 13, 11, 0.5), rgba(16, 13, 11, 0.72));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.scrim--on {
+  opacity: 1;
+}
+
+.brand {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--on-scene);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  transition: color 0.5s ease;
+}
+
+.sound {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(13, 11, 10, 0.55);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease;
+}
+
+.sound:hover {
+  background: rgba(13, 11, 10, 0.6);
+}
+
+.sound:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.sound[aria-pressed='false'] {
+  color: var(--text-dim);
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(8px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: var(--on-scene);
+
+  transition: opacity 0.3s ease;
+}
+
+.hint--hidden {
+  opacity: 0;
+}
+
+/* 좁은 화면: 물체가 위쪽에 놓이고 설명은 아래쪽에 깔린다 */
+.overlay--compact .brand {
+  top: 20px;
+  left: 20px;
+  font-size: 12px;
+}
+
+.overlay--compact .hint {
+  bottom: 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* 물체를 보는 동안에는 화면이 어두워지므로 구석의 이름도 밝은 글씨로 바꾼다 */
+.overlay--inspecting .brand {
+  color: var(--text);
+  text-shadow: none;
+}
+
+/* ------------------------------------------------------------------ 펼쳐 읽는 화면 */
+
+.reader {
+  position: absolute;
+  inset: 0;
+  perspective: 2600px;
+  pointer-events: none;
+  color: #2a2420;
+}
+
+/* 책: 화면 한가운데. 두 쪽 펼침은 가운데 선이 책등 자리다 */
+.reader__book {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  transform: translate(-50%, -50%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s ease-out;
+  perspective: calc(var(--page-h) * 4.6);
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  animation: reader-appear var(--swap) ease-out both;
+}
+.reader--single .reader__book {
+  width: var(--page-w);
+}
+.reader--leaving .reader__book {
+  animation: reader-leave var(--swap) ease-in both;
+}
+@keyframes reader-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reader-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+.reader__half {
+  position: absolute;
+  top: 0;
+  width: var(--page-w);
+  height: 100%;
+}
+.reader__half--left {
+  left: 0;
+}
+.reader__half--right {
+  right: 0;
+}
+
+/* 넘어가는 한 장: 앞면과 뒷면이 있고, 책등 쪽 변을 축으로 돈다 */
+.sheet {
+  position: absolute;
+  top: 0;
+  width: var(--page-w);
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.sheet--right,
+.sheet--single {
+  right: 0;
+  transform-origin: left center;
+}
+.sheet--left {
+  left: 0;
+  transform-origin: right center;
+}
+.sheet__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.sheet__face--back {
+  transform: rotateY(180deg);
+}
+/* 넘어가는 동안 종이가 살짝 그늘진다 */
+.sheet__face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.04) 75%);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+.sheet--left .sheet__face--front::after,
+.sheet--right .sheet__face--back::after {
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.04) 75%);
+}
+/* 종이가 들린 동안 그 아래 지면에 그림자가 진다 */
+.reader__half::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  opacity: var(--lift, 0);
+  pointer-events: none;
+}
+
+/* 한 쪽. 글자 크기는 쪽 높이에 비례한다(1em = 쪽 높이의 1/43).
+   잡지 지면처럼: 위에 작은 책 이름과 번호, 넉넉한 여백, 아래에 가는 줄과 쪽 번호 */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 2.3em 2.7em 1.9em;
+  overflow: hidden;
+  background: #f7f6f3;
+  color: #1d1b19;
+  font-size: calc(var(--page-h) / 43);
+  line-height: 1.6;
+  word-break: keep-all;
+  box-shadow: 0 1.2em 3em rgba(0, 0, 0, 0.34);
+}
+.page p,
+.page h2 {
+  margin: 0;
+}
+.page--left {
+  border-radius: 0.3em 0 0 0.3em;
+  /* 책등 쪽으로 갈수록 종이가 살짝 말려 그늘진다 */
+  background-image: linear-gradient(270deg, rgba(40, 32, 24, 0.17), rgba(40, 32, 24, 0) 8%);
+}
+.page--right {
+  border-radius: 0 0.3em 0.3em 0;
+  background-image: linear-gradient(90deg, rgba(40, 32, 24, 0.17), rgba(40, 32, 24, 0) 8%);
+}
+.page--single,
+.page--blank {
+  border-radius: 0.3em;
+}
+.page--cover {
+  padding: 0;
+  border-radius: 0.2em 0.5em 0.5em 0.2em;
+  background: var(--accent);
+}
+.page--cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* 쪽 위: 책 이름(두 줄)과 번호 */
+.page__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.6em;
+}
+.page__brand {
+  max-width: 9em;
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.15em;
+}
+.page__mark {
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #8f8982;
+}
+
+/* 쪽 아래: 가는 줄과 작은 글 두 개 */
+.page__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5em;
+  margin-top: auto;
+  padding-top: 1em;
+  border-top: 1px solid #dcd8d1;
+  font-size: 0.58em;
+  letter-spacing: 0.06em;
+  color: #8f8982;
+}
+.page__foot a {
+  color: inherit;
+  text-decoration: none;
+}
+.page__foot a:hover,
+.page__foot a:focus-visible {
+  text-decoration: underline;
+}
+
+.page__title {
+  margin-bottom: 0.8em !important;
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.page__text {
+  margin-bottom: 0.62em !important;
+  font-size: 0.94em;
+  line-height: 1.78;
+  color: #4b4641;
+}
+
+/* 낱말 풀이 */
+.page__words {
+  display: grid;
+  margin: 1.4em 0 0;
+}
+.page__words div {
+  display: grid;
+  grid-template-columns: 4.4em 1fr;
+  gap: 1em;
+  padding: 0.6em 0;
+  border-top: 1px solid #dcd8d1;
+  font-size: 0.86em;
+}
+.page__words dt {
+  font-weight: 800;
+}
+.page__words dd {
+  margin: 0;
+  color: #4b4641;
+}
+
+/* 차례 */
+.page__contents {
+  display: grid;
+  margin: 0.3em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page__contents button {
+  display: grid;
+  grid-template-columns: 2.3em auto 1fr auto;
+  align-items: baseline;
+  gap: 0.7em;
+  width: 100%;
+  padding: 0.56em 0.2em;
+  border: 0;
+  border-top: 1px solid #dcd8d1;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.page__contents button:hover,
+.page__contents button:focus-visible {
+  background: #eeebe5;
+  outline: none;
+}
+.page__contents-number {
+  font-size: 0.66em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #8f8982;
+}
+.page__contents-name {
+  font-size: 1em;
+  font-weight: 700;
+}
+.page__contents-english {
+  font-size: 0.62em;
+  letter-spacing: 0.12em;
+  color: #8f8982;
+}
+.page__contents-page {
+  font-size: 0.74em;
+  color: #8f8982;
+}
+
+/* 소개 쪽 */
+.page__english {
+  font-size: 0.64em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.page__name {
+  margin: 0.12em 0 0.2em !important;
+  font-size: 2.3em;
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+.page__summary {
+  margin-bottom: 1.3em !important;
+  font-size: 0.76em;
+  color: #8f8982;
+}
+.page__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.8em;
+  margin: 0.7em 0 0;
+}
+.page__fact {
+  padding: 0.5em 0 0.55em;
+  border-top: 1px solid #dcd8d1;
+}
+.page__fact--wide {
+  grid-column: 1 / -1;
+}
+.page__fact dt {
+  font-size: 0.6em;
+  letter-spacing: 0.1em;
+  color: #8f8982;
+}
+.page__fact dd {
+  margin: 0.1em 0 0;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.page__tip {
+  margin-top: auto;
+  padding-top: 0.9em;
+  border-top: 1px solid #1d1b19;
+  font-size: 0.84em;
+  line-height: 1.68;
+  color: #4b4641;
+}
+.page__tip-title {
+  margin-bottom: 0.25em !important;
+  font-size: 0.76em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #1d1b19;
+}
+.page--profile .page__foot {
+  margin-top: 1.1em;
+}
+
+/* 읽기 글 쪽 */
+.page__story-title {
+  margin: 0 0 0.55em;
+  font-size: 1.12em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.page--reading .page__summary {
+  margin-bottom: 1em !important;
+}
+.page--reading .page__name {
+  font-size: 2em;
+}
+.page--reading .page__text {
+  margin-bottom: 0.5em !important;
+  font-size: 0.78em;
+  line-height: 1.56;
+}
+.page--reading .page__head {
+  margin-bottom: 1.2em;
+}
+.page--reading .page__story-title {
+  margin-bottom: 0.45em;
+  font-size: 1.02em;
+}
+.page__vocab {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1em;
+  margin: 0.5em 0 0;
+  padding-top: 0.8em;
+  border-top: 1px solid #dcd8d1;
+}
+.page__vocab .page__tip-title {
+  grid-column: 1 / -1;
+}
+.page__vocab dt {
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.page__vocab dd {
+  margin: 0;
+  font-size: 0.72em;
+  color: #8f8982;
+}
+.page--reading .page__tip {
+  font-size: 0.92em;
+  font-weight: 600;
+  color: #1d1b19;
+}
+.page--reading .page__foot {
+  margin-top: 1em;
+}
+
+/* 사진 쪽: 여백 없이 지면을 사진으로 꽉 채운다(위아래로 나눠 쌓고, 사진마다 아래에 설명과 출처) */
+.page--photos {
+  gap: 2px;
+  padding: 0;
+  background-color: #0c0c0c;
+  color: #fff;
+}
+.page--photos.page--right,
+.page--photos.page--left {
+  background-image: none;
+}
+.page__shot {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: auto !important;
+}
+.page__shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+/* 회사 쪽: 잡지 광고면처럼. 위는 회사 색으로 채운 면에 큰 로고, 아래는 인물 사진과 제품 사진 */
+.page--brand {
+  padding: 0;
+  background-color: #111;
+}
+.page--brand.page--right,
+.page--brand.page--left {
+  background-image: none;
+}
+.page__plate {
+  position: relative;
+  flex: 1.15 1 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+.page__logo {
+  display: block;
+  max-width: 62%;
+  max-height: 46%;
+  object-fit: contain;
+  /* 어떤 색의 로고든 흰색으로 바꿔 올린다 */
+  filter: brightness(0) invert(1);
+}
+.page__plate--plain .page__logo {
+  filter: none;
+}
+.page__product {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+.page__coming {
+  margin: auto;
+  text-align: center;
+  color: #8f8982;
+}
+
+/* 넘기기 단추, 쪽 번호, 덮기 */
+.reader__controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.reader--single .reader__controls {
+  width: var(--page-w);
+}
+.reader__controls--on {
+  opacity: 1;
+}
+.reader__nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2a2420;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transform: translateY(-50%);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+.reader__nav svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reader__nav--prev {
+  left: -76px;
+}
+.reader__nav--next {
+  right: -76px;
+}
+.reader__nav:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.07);
+}
+.reader__nav:focus-visible,
+.reader__close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.reader__nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.reader__where {
+  position: absolute;
+  left: 0;
+  bottom: -44px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.reader__where span {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+.reader__tip {
+  position: absolute;
+  right: 0;
+  bottom: -44px;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* 좁은 화면: 넘기기 단추를 쪽 아래로 내린다 */
+.reader--single .reader__nav {
+  top: auto;
+  bottom: -62px;
+  width: 46px;
+  height: 46px;
+  transform: none;
+}
+.reader--single .reader__nav--prev {
+  left: calc(50% - 54px);
+}
+.reader--single .reader__nav--next {
+  right: calc(50% - 54px);
+}
+.reader--single .reader__nav:hover:not(:disabled) {
+  transform: scale(1.07);
+}
+.reader--single .reader__where {
+  bottom: -48px;
+}
+.reader--single .reader__tip {
+  display: none;
+}
+
+
+/* 잡지의 제목 글꼴: 굵고 가는 획의 차이가 큰 세리프(Playfair Display, OFL). 본문은 읽기 쉬운 고딕 그대로 둔다 */
+.page__name,
+.page__title,
+.page__story-title,
+.page--reading .page__tip p:last-child,
+.page__contents-name {
+  font-family: 'Playfair Display', 'Nanum Myeongjo', serif;
+}
+.page--reading .page__name {
+  font-size: 2.35em;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+.page__story-title {
+  font-size: 1.22em !important;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.page--reading .page__tip p:last-child {
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.page__brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7em;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.page__vocab dt {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1em;
+}
+
+/* ------------------------------------------------------------------ 잡지 편집 디자인
+   큰 제목 글자, 포인트 색, 굵은 선, 두 단 본문과 첫 글자 장식, 색 블록과 큰 번호.
+   포인트 색(--red)은 책마다 하나다(data/works.ts 의 accent. 없으면 빨강) */
+.page {
+  --red: var(--book-accent, #d5202a);
+}
+.page--reading {
+  padding: 1.7em 2.3em 1.4em;
+}
+.page--reading .page__head {
+  margin-bottom: 0.85em;
+  padding-bottom: 0.65em;
+  border-bottom: 3px solid #1d1b19;
+}
+.page--reading .page__mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 1em;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: var(--red);
+}
+.mag__name {
+  margin: 0;
+  font-family: 'Playfair Display', 'Nanum Myeongjo', serif;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.mag__deck {
+  margin: 0.95em 0 0.9em !important;
+  padding-bottom: 0.9em;
+  border-bottom: 1px solid #1d1b19;
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.mag__title {
+  margin: 0 0 0.6em;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.32em;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.18;
+}
+.mag__body {
+  column-count: 2;
+  column-gap: 1.5em;
+  column-rule: 1px solid #d5d0c8;
+  font-size: 0.74em;
+  line-height: 1.58;
+  color: #35312d;
+}
+.mag__body p {
+  margin: 0 0 0.6em !important;
+}
+.mag__body p:first-child::first-letter {
+  float: left;
+  padding: 0.05em 0.1em 0 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5em;
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--red);
+}
+.mag__bottom {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 1.3em;
+  margin-top: auto;
+  padding-top: 0.8em;
+}
+.mag__kicker {
+  margin-bottom: 0.55em !important;
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 0.56em;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.mag__quote {
+  padding: 1em 1.1em 1.1em;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.28;
+}
+.mag__words {
+  display: grid;
+  align-content: start;
+  gap: 0.34em;
+  margin: 0;
+  padding-top: 0.7em;
+  border-top: 3px solid #1d1b19;
+}
+.mag__words div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+  padding-bottom: 0.32em;
+  border-bottom: 1px solid #d5d0c8;
+}
+.mag__words dt {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.86em;
+  font-style: italic;
+  font-weight: 700;
+}
+.mag__words dd {
+  margin: 0;
+  font-size: 0.6em;
+  color: #8f8982;
+  text-align: right;
+}
+.page--reading .page__foot {
+  margin-top: 0.8em;
+  padding-top: 0.7em;
+}
+
+/* 사진 쪽과 회사 쪽: 위에 큰 그림, 아래 줄에 색 블록(큰 번호와 이름)과 둘째 그림. 사이는 흰 띠로 나눈다 */
+.page--photos,
+.page--brand {
+  gap: 0.55em;
+  padding: 0.55em;
+  background-color: #fff;
+  color: #fff;
+}
+.mag__hero,
+.mag__second {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.mag__hero,
+.page--brand .page__plate {
+  flex: 1.5 1 0;
+}
+.mag__hero img,
+.mag__second img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.mag__row {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.6fr 1fr;
+  gap: 0.55em;
+}
+.mag__block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.2em 1.2em 1.3em;
+  background: var(--red);
+}
+.mag__block--dark {
+  background: #1d1b19;
+}
+.mag__num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.8em;
+  font-weight: 900;
+  line-height: 0.8;
+}
+.mag__label {
+  margin-top: 1.5em !important;
+  padding-top: 0.8em;
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  font-size: 0.58em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* 인물 사진: 얼굴이 잘리지 않게 위쪽을 기준으로 맞춘다 */
+.mag__face img {
+  object-position: 50% 18%;
+}

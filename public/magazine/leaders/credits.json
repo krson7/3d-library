@@ -1,0 +1,202 @@
+{
+ "lee": {
+  "size": [
+   1400,
+   1050
+  ],
+  "title": "samsung.jpg",
+  "page": "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series/",
+  "author": "Samsung Newsroom",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "ternus": {
+  "size": [
+   1306,
+   1306
+  ],
+  "title": "apple2.jpg",
+  "page": "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/",
+  "author": "Apple Newsroom",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "chey": {
+  "size": [
+   1400,
+   920
+  ],
+  "title": "sk.jpg",
+  "page": "https://news.skhynix.com/sk-hynix-begins-volume-production-of-the-worlds-first-12-layer-hbm3e/",
+  "author": "SK hynix Newsroom",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "musk": {
+  "size": [
+   1400,
+   1050
+  ],
+  "title": "Tesla Model Y 2025 at Santana Row dllu 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_2025_at_Santana_Row_dllu_02.jpg",
+  "author": "Dllu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date": "2025-03-03 13:36:52",
+  "description": "The refreshed 2025 Tesla Model Y at Santana Row."
+ },
+ "huang": {
+  "size": [
+   1400,
+   788
+  ],
+  "title": "nvidia.jpg",
+  "page": "https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics",
+  "author": "NVIDIA Newsroom",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "chung": {
+  "size": [
+   1400,
+   933
+  ],
+  "title": "hyundai2.jpg",
+  "page": "https://www.hyundai.news/eu/models/electrified/ioniq-5/press-kit/the-new-hyundai-ioniq-5.html",
+  "author": "Hyundai Newsroom",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "nadella": {
+  "size": [
+   1400,
+   894
+  ],
+  "title": "microsoft.png",
+  "page": "https://blogs.windows.com/devices/2024/05/20/introducing-the-ultimate-copilot-pcs-the-all-new-surface-pro-and-surface-laptop/",
+  "author": "Microsoft",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "zuckerberg": {
+  "size": [
+   1200,
+   675
+  ],
+  "title": "meta.jpg",
+  "page": "https://about.fb.com/news/2023/09/meet-meta-quest-3-mixed-reality-headset/",
+  "author": "Meta Newsroom",
+  "license": "Press image (copyright of the company; editorial use)",
+  "date": "",
+  "description": ""
+ },
+ "lee-face": {
+  "size": [
+   342,
+   493
+  ],
+  "title": "Lee_Jae-yong_in_2016.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lee_Jae-yong_in_2016.jpg",
+  "author": "KBS",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "date": "2016-12-08 05:08:36",
+  "description": "Lee Jae-yong in 2016"
+ },
+ "ternus-face": {
+  "size": [
+   898,
+   1122
+  ],
+  "title": "John Ternus at the Apple 50th Anniversary Kickoff.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Ternus_at_the_Apple_50th_Anniversary_Kickoff.jpg",
+  "author": "Tessa Bury",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "date": "2026-03-13 14:31:21",
+  "description": "John Ternus, photographed by Tessa Bury, during Apple’s 50th-anniversary kickoff event at Apple’s Grand Central Terminal store in New York City on March 13, 2026."
+ },
+ "chey-face": {
+  "size": [
+   1306,
+   1630
+  ],
+  "title": "Korea_Portuguese_Business_Forum_01_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Korea_Portuguese_Business_Forum_01_(cropped).jpg",
+  "author": "Republic of Korea",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "date": "2023-04-12 09:07:17",
+  "description": "Korea-Portuguese Business Forum On the occasion of the Visit of Prime Minister Antonio Costa to Korea April 12, 2023 Four Seasons Hotel Seoul, Jonono-gu, Seoul KOCIS(Korean Culture and Information Service) Official Photographer : JEON HAN All photographs in the official Flickr account of the Republi"
+ },
+ "musk-face": {
+  "size": [
+   1400,
+   1867
+  ],
+  "title": "Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+  "author": "Gage Skidmore",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date": "2025-09-21 12:59:20",
+  "description": "Elon Musk at the Memorial for Charlie Kirk at State Farm Stadium in Glendale, Arizona."
+ },
+ "huang-face": {
+  "size": [
+   1400,
+   1865
+  ],
+  "title": "Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+  "author": "Anderseidesvik",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date": "2026-04-30",
+  "description": "Jensen Huang, founder and CEO of Nvidia, during a fireside chat in Stanford University's CS 153 course on April 30, 2026."
+ },
+ "chung-face": {
+  "size": [
+   610,
+   872
+  ],
+  "title": "Chung_Eui-sun_(2025)_cropped_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chung_Eui-sun_(2025)_cropped_1.jpg",
+  "author": "The White House",
+  "license": "Public domain",
+  "date": "2025-03-24",
+  "description": "Executive chairman and CEO of Hyundai Motor Group Chung Eui-sun at the White House during an announcement of an investment plan of $21 billion in the U.S. by 2028, watched by President Donald Trump at the White House in Washington, D.C."
+ },
+ "nadella-face": {
+  "size": [
+   1400,
+   1789
+  ],
+  "title": "MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg",
+  "author": "Brian Smale and Microsoft",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date": "2017-08-31 12:52:40",
+  "description": "Microsoft CEO Satya Nadella"
+ },
+ "zuckerberg-face": {
+  "size": [
+   1400,
+   1870
+  ],
+  "title": "Mark Zuckerberg (2025) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
+  "author": "Jeff Sainlar; Social Producer and Editor, Meta",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "date": "2025-09-23",
+  "description": "Mark Zuckerberg, co-founder, chairman, CEO, Meta Platforms"
+ }
+}

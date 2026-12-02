@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+
+# 이 컴퓨터에만 맞는 설정(로컬 경로가 들어 있다)
+.mcp.json
+
+# Blender 작업 폴더: 스크립트와 layout.json 만 올린다. 내려받은 원본 에셋, 도구, 장면 파일, 렌더 결과는 크고 다시 만들 수 있다
+blender-workspace/downloads/polyhaven/
+blender-workspace/downloads/fonts/
+blender-workspace/tools/
+blender-workspace/scenes/
+blender-workspace/renders/
+blender-workspace/logs/
+blender-workspace/textures/
+blender-workspace/exports/
+blender-workspace/assets/
+blender-workspace/references/
+blender-workspace/*.txt

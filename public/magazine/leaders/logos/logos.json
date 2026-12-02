@@ -1,0 +1,82 @@
+{
+ "samsung": {
+  "title": "Samsung Logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Samsung_old_logo_before_year_2015.svg",
+  "license": "Public domain",
+  "author": "Samsung",
+  "size": [
+   1000,
+   332
+  ]
+ },
+ "apple": {
+  "title": "Apple logo black.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+  "license": "Public domain",
+  "author": "Original: Rob Janoff",
+  "size": [
+   814,
+   1000
+  ]
+ },
+ "sk": {
+  "title": "SK logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:SK_logo.svg",
+  "license": "Public domain",
+  "author": "SK Group",
+  "size": [
+   163,
+   127
+  ]
+ },
+ "tesla": {
+  "title": "Tesla Motors.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Motors.svg",
+  "license": "Public domain",
+  "author": "Tesla",
+  "size": [
+   279,
+   360
+  ]
+ },
+ "nvidia": {
+  "title": "Nvidia logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg",
+  "license": "Public domain",
+  "author": "Nvidia",
+  "size": [
+   512,
+   96
+  ]
+ },
+ "hyundai": {
+  "title": "Hyundai Motor Company logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_Motor_Company_logo.svg",
+  "license": "Public domain",
+  "author": "Hyundai Motor Company",
+  "size": [
+   1000,
+   129
+  ]
+ },
+ "microsoft": {
+  "title": "Microsoft logo (2012).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg",
+  "license": "Public domain",
+  "author": "Microsoft Corporation — Jason Wells",
+  "size": [
+   512,
+   109
+  ]
+ },
+ "meta": {
+  "title": "Meta Platforms Inc. logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meta_Platforms_Inc._logo.svg",
+  "license": "Public domain",
+  "author": "Meta Platforms",
+  "size": [
+   948,
+   191
+  ]
+ }
+}

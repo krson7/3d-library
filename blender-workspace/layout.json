@@ -1,0 +1,643 @@
+{
+  "constants": {
+    "ASSETS": {
+      "url": "/models/room.glb",
+      "anisotropy": 16,
+      "windowView": "/models/window_view.jpg",
+      "windowViewBrightness": 2,
+      "openLight": 0.5,
+      "leafBoost": [
+        0.9,
+        1.16,
+        0.8
+      ],
+      "glassOpacity": 0.05,
+      "tiled": [
+        "Wall",
+        "Cabinet_Wood",
+        "Cabinet_Back",
+        "Wood_Floor",
+        "Wainscot",
+        "Trim",
+        "Window_Trim"
+      ],
+      "lightmaps": {
+        "room": {
+          "wide": "/models/lightmap_room_wide.jpg",
+          "compact": "/models/lightmap_room_compact.jpg"
+        },
+        "set": {
+          "wide": "/models/lightmap_set_wide.jpg",
+          "compact": "/models/lightmap_set_compact.jpg"
+        },
+        "works": {
+          "wide": "/models/lightmap_works_wide.jpg",
+          "compact": "/models/lightmap_works_compact.jpg"
+        },
+        "props": "/models/lightmap_props_wide.jpg"
+      },
+      "lightmapRange": 6,
+      "lightmapStrength": 1,
+      "bakedEnvIntensity": 1
+    },
+    "BAKE": {
+      "lampPower": 70,
+      "windowPower": 260,
+      "windowViewGlow": 3,
+      "sunPatch": {
+        "offset": 1.25,
+        "y": 0.15,
+        "width": 1.35,
+        "height": 2,
+        "direction": [
+          0.39,
+          -0.3,
+          -0.87
+        ],
+        "distance": 16,
+        "power": 46,
+        "spread": 0.014,
+        "bar": 0.09
+      }
+    },
+    "BOOKS": {
+      "scale": 4.2,
+      "heroSource": "book_hardcover_01_cover02",
+      "kinds": [
+        "book_hardcover_01",
+        "book_softcover_01",
+        "catalogue_hardcover_01",
+        "catalogue_softcover_01"
+      ],
+      "subdivision": 0,
+      "heroSubdivision": 1,
+      "leadWidth": 0.21,
+      "compactLeadWidth": 0.13,
+      "gap": 0.005,
+      "depthJitter": 0.035,
+      "yawJitter": 0.018,
+      "lean": 0.2,
+      "seed": 7,
+      "readsUpward": [
+        "book_softcover_01_cover64",
+        "book_hardcover_01_cover07"
+      ],
+      "atlas": {
+        "wide": 4096,
+        "compact": 2048
+      },
+      "hiddenDensity": 0.3,
+      "heroTexture": 1024,
+      "heroWear": {
+        "damage_amount": 4.2,
+        "stains": 2,
+        "folds": 2,
+        "roughness": 0.5
+      },
+      "heroVariants": 3
+    },
+    "CABINET": {
+      "depth": 1,
+      "side": 0.08,
+      "board": 0.06,
+      "plinth": 0.42,
+      "top": 0.085,
+      "topOverhang": 0.03,
+      "back": 0.03,
+      "tierHeight": 1.12,
+      "tiers": 2,
+      "innerWidth": 3.1,
+      "compactInnerWidth": 1.56,
+      "padding": 0.05,
+      "stackReserve": 1.12,
+      "crateReserve": 0.86
+    },
+    "CAMERA": {
+      "fov": 35,
+      "near": 0.1,
+      "far": 60,
+      "minDistance": 6,
+      "maxTilt": 0.05235987755982989,
+      "damping": 4,
+      "frameHalfHeight": 1.98,
+      "frameSideMargin": 2,
+      "compactFrameSideMargin": 0.22,
+      "swayX": 0.12,
+      "swayY": 0.07,
+      "hoverDolly": 0.985
+    },
+    "CLOCK": {
+      "utcOffsetHours": 9,
+      "tick": 0.16
+    },
+    "COLORS": {
+      "background": "#b9b0a2",
+      "steel": "#1b1b1d",
+      "lampGlow": "#ffd9a0",
+      "daylight": "#e3e2dc",
+      "windowGlow": "#9fd0f4",
+      "sunlight": "#fff0d2"
+    },
+    "DECOR": {
+      "speaker": {
+        "x": 1.05,
+        "width": 0.36,
+        "height": 0.52,
+        "depth": 0.32
+      },
+      "crate": {
+        "width": 0.7,
+        "height": 0.56,
+        "depth": 0.82
+      },
+      "stack": {
+        "count": 3,
+        "inset": 0.08,
+        "margin": 0.05
+      },
+      "clock": {
+        "x": 0.14,
+        "z": -0.14,
+        "width": 0.8
+      },
+      "plant": {
+        "offset": 0.86,
+        "z": 0.3,
+        "height": 2.45,
+        "variant": "_a",
+        "sink": 0.02,
+        "lighten": {
+          "dirt": 0.08,
+          "bark": 0.4
+        }
+      },
+      "topPlant": {
+        "x": -0.95,
+        "z": -0.05,
+        "height": 0.62
+      },
+      "wallClock": {
+        "offset": 1.15,
+        "y": 1.42,
+        "size": 0.62,
+        "gap": 0
+      }
+    },
+    "EFFECTS": {
+      "bloomThreshold": 1.05,
+      "bloomSmoothing": 0.25,
+      "bloomIntensity": 0.22,
+      "bloomRadius": 0.8,
+      "exposure": 0.8,
+      "saturation": 0.1,
+      "contrast": 0.05,
+      "brightness": 0,
+      "vignetteOffset": 0.26,
+      "vignetteDarkness": 0.3,
+      "grainOpacity": 0.02,
+      "multisampling": 4
+    },
+    "ENV": {
+      "source": "lebombo",
+      "turn": 0.17,
+      "strength": 1,
+      "files": {
+        "wide": "/models/env_wide.hdr",
+        "compact": "/models/env_compact.hdr"
+      },
+      "probePosition": [
+        0,
+        0.1,
+        2
+      ],
+      "spheresAt": [
+        -2.75,
+        -1.45,
+        1.2
+      ]
+    },
+    "FONT": {
+      "family": "Pretendard Variable",
+      "preload": [
+        "400 16px \"Pretendard Variable\"",
+        "500 16px \"Pretendard Variable\"",
+        "700 16px \"Pretendard Variable\"",
+        "800 16px \"Pretendard Variable\""
+      ],
+      "timeoutMs": 2500
+    },
+    "INTRO": {
+      "delay": 3.3,
+      "duration": 2.8,
+      "ease": "power2.inOut"
+    },
+    "LAMP": {
+      "position": [
+        0,
+        1.66,
+        0.95
+      ],
+      "shadeRadius": 0.44,
+      "shadeHeight": 0.24,
+      "cordLength": 6,
+      "glowIntensity": 2.6,
+      "bulbIntensity": 12,
+      "swayGain": 0.5,
+      "swayStiffness": 14,
+      "swayDamping": 1.6,
+      "swayMax": 0.14
+    },
+    "LAYOUT": {
+      "compactBreakpoint": 768,
+      "compactPerRow": 3
+    },
+    "MATERIALS": {
+      "paint": {
+        "Wall": "#eadcc0",
+        "Wainscot": "#a9b996",
+        "Trim": "#f0eadd",
+        "Window_Trim": "#f4f0e7"
+      },
+      "tint": {
+        "Cabinet_Wood": "#8c7a6e",
+        "Cabinet_Back": "#5c524b",
+        "Wood_Floor": "#e4dccf"
+      },
+      "gloss": {
+        "Wainscot": 0.62,
+        "Trim": 0.5,
+        "Window_Trim": 0.42
+      },
+      "relief": {
+        "Wall": 0.25,
+        "Wainscot": 0.5,
+        "Trim": 0.4,
+        "Window_Trim": 0.4
+      }
+    },
+    "MOTION": {
+      "hoverDistance": 0.15,
+      "hoverLift": 0.012,
+      "hoverDuration": 0.4,
+      "hoverEase": "power3.out",
+      "nearDistance": 0.045,
+      "pullDistance": 0.92,
+      "pullDuration": 0.5,
+      "pullTilt": 0.13,
+      "pullEase": "power2.inOut",
+      "travelDuration": 0.9,
+      "travelEase": "power3.inOut",
+      "holdTilt": 0.09,
+      "blend": 0.16,
+      "returnDuration": 0.85,
+      "returnEase": "power3.inOut",
+      "slideInDuration": 0.5,
+      "slideInEase": "power2.out",
+      "relayoutDuration": 0.5,
+      "relayoutEase": "power2.inOut"
+    },
+    "PAN": {
+      "closeUpWidth": 4.3,
+      "compactCloseUpMargin": 0.12,
+      "focusBias": 0.55,
+      "marginX": 0.9,
+      "rangeY": 1,
+      "overviewReach": 0.35,
+      "threshold": 6,
+      "wheelSpeed": 0.0012,
+      "wallMargin": 0.4
+    },
+    "READER": {
+      "heightFraction": 0.86,
+      "compactHeightFraction": 0.74,
+      "spreadWidthFraction": 0.9,
+      "pageWidthFraction": 0.9,
+      "minGapFromShelf": 0.6,
+      "openMs": 850,
+      "turnMs": 700,
+      "closeMs": 650,
+      "swapMs": 160
+    },
+    "RECORD": {
+      "height": 0.958,
+      "width": 0.647,
+      "thickness": 0.176,
+      "gap": 0.012,
+      "inset": 0.05,
+      "shelfAngle": 1.5707963267948966,
+      "hoverGlow": 0.3
+    },
+    "RENDER": {
+      "minPixelRatio": 1,
+      "maxPixelRatio": 2
+    },
+    "ROOM": {
+      "floorY": -1.75,
+      "wallZ": -0.62,
+      "halfWidth": 8,
+      "wallHeight": 5.6,
+      "depth": 4.8,
+      "wainscotHeight": 1.45
+    },
+    "SITE": {
+      "region": "익산시",
+      "school": "이리북초등학교"
+    },
+    "SOUND": {
+      "master": 0.5,
+      "hoverVolume": 0.1,
+      "pullVolume": 0.22,
+      "returnVolume": 0.18,
+      "thudVolume": 0.3
+    },
+    "SWAY": {
+      "amount": 0.045,
+      "speed": 1.1
+    },
+    "TEXTURE": {
+      "anisotropy": 16,
+      "jacketWidth": 2048,
+      "compactJacketWidth": 1536,
+      "coverHeight": 1100,
+      "grain": 6,
+      "mottle": [
+        [
+          12,
+          0.045
+        ],
+        [
+          48,
+          0.03
+        ]
+      ],
+      "coverShade": [
+        0.08,
+        0.14
+      ],
+      "spineShade": [
+        0.3,
+        0.26
+      ],
+      "foilRoughness": 0.3,
+      "foilScale": 0.25,
+      "font": "\"Pretendard Variable\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+      "ink": "#ffffff"
+    },
+    "TITLE": {
+      "font": "/fonts/title.typeface.json",
+      "logo": "/brand/iksan.png",
+      "z": 2.6,
+      "y": 0.05,
+      "widthFraction": 0.36,
+      "compactWidthFraction": 0.74,
+      "maxHeightFraction": 0.1,
+      "spacing": 0.16,
+      "depth": 0.06,
+      "color": "#fbf8f1",
+      "sideColor": "#c9c2b4",
+      "badgeHeight": 1.75,
+      "badgePadding": 0.23,
+      "badgeRadius": 0.2,
+      "badgeGap": 0.8,
+      "badgeColor": "#ffffff",
+      "dim": 0.45,
+      "startDelay": 0.4,
+      "fadeIn": 1.1,
+      "textDelay": 0.3,
+      "hold": 1.5,
+      "fadeOut": 1.1,
+      "drift": 0.3
+    },
+    "WINDOW": {
+      "offsetFromCabinet": 1.05,
+      "centerY": 0.72,
+      "width": 1.05,
+      "height": 1.85,
+      "reveal": 0.2,
+      "viewDepth": 1.5,
+      "viewSize": 4.2,
+      "viewShift": [
+        0.35,
+        0.25
+      ],
+      "viewYaw": 150,
+      "viewPitch": 6,
+      "viewFov": 58,
+      "viewExposure": -0.1,
+      "viewPixels": 1536
+    }
+  },
+  "works": [
+    {
+      "id": "book-1",
+      "color": "#d93a63"
+    },
+    {
+      "id": "book-2",
+      "color": "#2c66c9"
+    },
+    {
+      "id": "book-3",
+      "color": "#1f8f6b"
+    },
+    {
+      "id": "book-4",
+      "color": "#e0891f"
+    },
+    {
+      "id": "book-5",
+      "color": "#6a4cc2"
+    },
+    {
+      "id": "book-6",
+      "color": "#17889e"
+    }
+  ],
+  "layouts": {
+    "wide": {
+      "compact": false,
+      "cabinet": {
+        "innerWidth": 3.1,
+        "outerWidth": 3.2600000000000002,
+        "tierFloors": [
+          -0.08999999999999986,
+          -1.27
+        ],
+        "bottomY": -1.75,
+        "topY": 1.1150000000000002
+      },
+      "homes": [
+        [
+          -1.19,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -1.002,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.8140000000000002,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.6260000000000002,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.4380000000000003,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.2500000000000002,
+          0.3890000000000001,
+          0.1265
+        ]
+      ],
+      "zones": [
+        {
+          "x0": -1.5,
+          "x1": -1.29,
+          "floorY": -0.08999999999999986,
+          "align": "right",
+          "lean": false
+        },
+        {
+          "x0": -0.15000000000000024,
+          "x1": 0.3799999999999999,
+          "floorY": -0.08999999999999986,
+          "align": "left",
+          "lean": true
+        },
+        {
+          "x0": -1.5,
+          "x1": 0.64,
+          "floorY": -1.27,
+          "align": "left",
+          "lean": false
+        }
+      ],
+      "shelfFrontZ": 0.45,
+      "cameraDistance": 7.195555707861539,
+      "closeUp": {
+        "z": 4.761830515675567,
+        "focus": [
+          -0.39600000000000013,
+          0.2139500000000001
+        ],
+        "frontZ": 0.5
+      },
+      "inspectZ": 2.95450454689765,
+      "selectedOffset": [
+        0.323046511627907,
+        0,
+        -1.85450454689765
+      ],
+      "reader": {
+        "spread": true,
+        "pageWidth": 522,
+        "pageHeight": 774
+      }
+    },
+    "compact": {
+      "compact": true,
+      "cabinet": {
+        "innerWidth": 1.56,
+        "outerWidth": 1.72,
+        "tierFloors": [
+          -0.08999999999999986,
+          -1.27
+        ],
+        "bottomY": -1.75,
+        "topY": 1.1150000000000002
+      },
+      "homes": [
+        [
+          -0.5,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.31199999999999994,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.12399999999999997,
+          0.3890000000000001,
+          0.1265
+        ],
+        [
+          -0.5,
+          -0.791,
+          0.1265
+        ],
+        [
+          -0.31199999999999994,
+          -0.791,
+          0.1265
+        ],
+        [
+          -0.12399999999999997,
+          -0.791,
+          0.1265
+        ]
+      ],
+      "zones": [
+        {
+          "x0": -0.73,
+          "x1": -0.6,
+          "floorY": -0.08999999999999986,
+          "align": "right",
+          "lean": false
+        },
+        {
+          "x0": -0.023999999999999966,
+          "x1": 0.73,
+          "floorY": -0.08999999999999986,
+          "align": "left",
+          "lean": false
+        },
+        {
+          "x0": -0.73,
+          "x1": -0.6,
+          "floorY": -1.27,
+          "align": "right",
+          "lean": false
+        },
+        {
+          "x0": -0.023999999999999966,
+          "x1": 0.73,
+          "floorY": -1.27,
+          "align": "left",
+          "lean": false
+        }
+      ],
+      "shelfFrontZ": 0.45,
+      "cameraDistance": 7.412748959615682,
+      "closeUp": {
+        "z": 7.226383315206822,
+        "focus": [
+          0,
+          0
+        ],
+        "frontZ": 0.5
+      },
+      "inspectZ": 3.658519576724837,
+      "selectedOffset": [
+        0,
+        0,
+        -2.5585195767248368
+      ],
+      "reader": {
+        "spread": false,
+        "pageWidth": 350,
+        "pageHeight": 519
+      }
+    }
+  }
+}
